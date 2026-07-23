@@ -1,0 +1,421 @@
+---
+import '../styles/global.css';
+
+const nombre = 'Daniel Toro Oñate';
+const rol = 'Desarrollador FullStack';
+const email = 'd.toro05@ufromail.cl';
+const telefono = '+56 9 9076 3820';
+const linkedin = 'https://www.linkedin.com/in/danielalejandrotoroo%C3%B1ate/'; // ponytail: reemplaza con tu URL real
+
+const perfil =
+  'Licenciado en Ingeniería Informática con experiencia en desarrollo frontend usando Vue.js, JavaScript, HTML5 y CSS3 bajo arquitecturas de micro-frontends con single-spa. He trabajado en integración de APIs REST, optimización del rendimiento de aplicaciones web, desarrollo de interfaces escalables y control de versiones con Git. Enfoque analítico, aprendizaje continuo y orientación a la calidad del software.';
+
+const experiencia = [
+  {
+    rol: 'Desarrollador Frontend',
+    empresa: 'Finmarkets SpA',
+    periodo: 'Agosto 2025 – Presente',
+    puntos: [
+      'Interfaces con Vue.js bajo arquitectura micro-frontends e integración con servicios REST y datos en tiempo real, para el sector bancario.',
+      'Mejora del rendimiento de las interfaces en ~50 % mediante optimizaciones de renderizado y carga de recursos.',
+      'Pruebas end-to-end con Playwright, aseguramiento de calidad con SonarQube y gestión del ciclo de desarrollo en Azure DevOps.',
+    ],
+    tags: ['Vue.js', 'single-spa', 'REST', 'Playwright', 'SonarQube', 'Azure DevOps'],
+  },
+  {
+    rol: 'Desarrollador Mobile',
+    empresa: 'Universidad de La Frontera',
+    periodo: 'Marzo 2026 – Junio 2026',
+    puntos: [
+      'App de comunidad y apoyo a personas cuidadoras de personas con Trastorno del Espectro Autista (TEA).',
+      'Desarrollo en Flutter con arquitectura MVVM y Provider, integrando Mapbox para visualizar instituciones, profesionales y organizaciones.',
+      'Consulta de legislación, artículos especializados y contenido multimedia almacenado en PostgreSQL mediante servicios REST.',
+    ],
+    tags: ['Flutter', 'MVVM', 'Provider', 'Mapbox', 'PostgreSQL', 'REST'],
+  },
+  {
+    rol: 'Desarrollador Mobile',
+    empresa: 'Universidad de La Frontera',
+    periodo: 'Noviembre 2025 – Marzo 2026',
+    puntos: [
+      'App para ayudar a personas con movilidad reducida evaluando el nivel de accesibilidad de espacios públicos.',
+      'Reporte de incidencias y navegación con Google Maps, gestión de estado con BLoC e integración de servicios REST.',
+    ],
+    tags: ['Flutter', 'BLoC', 'Google Maps', 'REST'],
+  },
+  {
+    rol: 'Desarrollador Frontend',
+    empresa: 'RedOPA',
+    periodo: 'Septiembre 2024 – Diciembre 2024',
+    puntos: [
+      'Rediseño de la plataforma web, mejorando la experiencia de usuario y el rendimiento de la aplicación.',
+      'Despliegue y administración de infraestructura con Portainer para la gestión de contenedores.',
+    ],
+    tags: ['Frontend', 'UX', 'Portainer', 'Docker'],
+  },
+  {
+    rol: 'Práctica Profesional I',
+    empresa: 'Abitech',
+    periodo: 'Diciembre 2023 – Enero 2024',
+    puntos: [
+      'Análisis de procesos de negocio para identificar oportunidades de automatización.',
+      'Desarrollo y mantenimiento de soluciones RPA (Robotic Process Automation), reduciendo significativamente el tiempo de tareas con clientes activos.',
+    ],
+    tags: ['RPA', 'Automatización', 'Análisis de procesos'],
+  },
+];
+
+const tecnologias = [
+  { grupo: 'Lenguajes', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'Dart'] },
+  { grupo: 'Frameworks', items: ['Vue.js', 'Nuxt', 'React.js', 'Flutter', 'Spring Boot', 'FastAPI'] },
+  { grupo: 'Herramientas', items: ['Azure DevOps', 'single-spa', 'Pinia', 'Git', 'Tailwind'] },
+];
+
+const anio = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{nombre} — {rol}</title>
+    <meta
+      name="description"
+      content={`Portfolio de ${nombre}, ${rol}. Vue.js, micro-frontends, Flutter e integración de APIs REST.`}
+    />
+    <meta property="og:title" content={`${nombre} — ${rol}`} />
+    <meta property="og:description" content="Portfolio personal" />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand">DT</a>
+        <nav>
+          <a href="#experiencia">Experiencia</a>
+          <a href="#tecnologias">Tecnologías</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero wrap">
+        <p class="eyebrow">Portfolio</p>
+        <h1>{nombre}</h1>
+        <p class="role">{rol} · Ingeniería Informática</p>
+        <p class="lead">{perfil}</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${email}`}>Contáctame</a>
+          <a class="btn" href="#experiencia">Ver experiencia</a>
+        </div>
+      </section>
+
+      <!-- EXPERIENCIA -->
+      <section id="experiencia" class="wrap section">
+        <h2>Experiencia</h2>
+        <ol class="timeline">
+          {
+            experiencia.map((e) => (
+              <li class="item">
+                <div class="item-head">
+                  <h3>{e.rol} <span class="at">·</span> <span class="empresa">{e.empresa}</span></h3>
+                  <span class="periodo">{e.periodo}</span>
+                </div>
+                <ul class="puntos">
+                  {e.puntos.map((p) => <li>{p}</li>)}
+                </ul>
+                <ul class="tags">
+                  {e.tags.map((t) => <li>{t}</li>)}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- TECNOLOGÍAS -->
+      <section id="tecnologias" class="wrap section">
+        <h2>Tecnologías</h2>
+        <div class="tech-grid">
+          {
+            tecnologias.map((g) => (
+              <div class="tech-card">
+                <h3>{g.grupo}</h3>
+                <ul class="tags">
+                  {g.items.map((t) => <li>{t}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- EDUCACIÓN + IDIOMAS -->
+      <section class="wrap section two-col">
+        <div>
+          <h2>Educación</h2>
+          <div class="tech-card">
+            <h3>Ingeniería Informática</h3>
+            <p class="muted">Universidad de La Frontera · Temuco, Chile</p>
+            <p class="muted">En curso</p>
+          </div>
+        </div>
+        <div>
+          <h2>Idiomas</h2>
+          <div class="tech-card">
+            <h3>Español</h3>
+            <p class="muted">Nativo</p>
+            <h3 style="margin-top:1rem">Inglés</h3>
+            <p class="muted">B1 · Intermedio</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="wrap section contacto">
+        <h2>Contacto</h2>
+        <p class="lead">¿Trabajamos juntos? Escríbeme.</p>
+        <div class="contacto-links">
+          <a class="btn btn-primary" href={`mailto:${email}`}>{email}</a>
+          <a class="btn" href={`tel:${telefono.replace(/\s/g, '')}`}>{telefono}</a>
+          <a class="btn" href={linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>© {anio} {nombre}. Hecho con Astro.</p>
+    </footer>
+
+    <style>
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: color-mix(in srgb, var(--bg) 75%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        color: var(--accent);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 4px 10px;
+      }
+      .nav nav {
+        display: flex;
+        gap: 22px;
+        font-size: 0.95rem;
+      }
+      .nav nav a {
+        color: var(--muted);
+      }
+      .nav nav a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        padding: 88px 24px 56px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        line-height: 1.05;
+        margin: 10px 0 6px;
+        letter-spacing: -1px;
+        background: linear-gradient(120deg, var(--text), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .role {
+        color: var(--muted);
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+      .lead {
+        max-width: 680px;
+        color: var(--muted);
+        margin-top: 18px;
+        font-size: 1.05rem;
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #04201d;
+        border-color: var(--accent);
+      }
+
+      .section {
+        padding: 48px 24px;
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        font-size: 1.7rem;
+        letter-spacing: -0.5px;
+        margin-bottom: 26px;
+      }
+      h2::before {
+        content: '';
+        display: inline-block;
+        width: 26px;
+        height: 3px;
+        background: var(--accent);
+        border-radius: 3px;
+        vertical-align: middle;
+        margin-right: 12px;
+      }
+
+      .timeline {
+        list-style: none;
+        display: grid;
+        gap: 18px;
+      }
+      .item {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      .item:hover {
+        border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+        transform: translateY(-2px);
+      }
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+      .item-head h3 {
+        font-size: 1.12rem;
+      }
+      .at {
+        color: var(--line);
+      }
+      .empresa {
+        color: var(--accent);
+      }
+      .periodo {
+        color: var(--muted);
+        font-size: 0.88rem;
+        white-space: nowrap;
+      }
+      .puntos {
+        margin: 14px 0 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        display: grid;
+        gap: 6px;
+      }
+      .puntos li {
+        line-height: 1.55;
+      }
+
+      .tags {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .tags li {
+        font-size: 0.8rem;
+        color: var(--text);
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .tech-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      .tech-card h3 {
+        font-size: 1rem;
+        color: var(--accent-2);
+        margin-bottom: 4px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .contacto .contacto-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      footer {
+        padding: 40px 24px 56px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+        .nav nav {
+          gap: 14px;
+        }
+      }
+    </style>
+  </body>
+</html>
